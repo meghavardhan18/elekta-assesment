@@ -13,7 +13,11 @@ resource "azurerm_network_security_group" "elekta-NSG" {
     destination_port_range     = "3389"
     source_address_prefix      = "*"
     destination_address_prefix = "*"
-  }  
+  }
+
+  depends_on = [
+    azurerm_resource_group.elekta-devops-test
+  ]
 }
 
 resource "azurerm_subnet_network_security_group_association" "elekta-nsg-subnet-associate" {
